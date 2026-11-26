@@ -1,0 +1,20 @@
+{
+  "actual_first_observation": null,
+  "actual_last_observation": null,
+  "adjustment_conventions": "Provider documentation describes raw OHLCV plus adjusted close; no response was acquired for validation.",
+  "corporate_action_conventions": "Provider documentation describes historical dividend and split events; no response was acquired for validation.",
+  "dataset": "TIME_SERIES_DAILY_ADJUSTED",
+  "latest_completed_session_at_check": "2026-11-25",
+  "local_analysis_permitted": false,
+  "missing_expected_sessions": null,
+  "provider": "Alpha Vantage",
+  "redistribution_permitted": null,
+  "rejected_observations": null,
+  "retrieved_at": null,
+  "row_count": null,
+  "sha256": null,
+  "source_gap_to_latest_session": "not computable without an observation range",
+  "source_url": "https://www.alphavantage.co/documentation/",
+  "terms_status": "No dataset was acquired or redistributed; applicability of source terms to public reporting and redistribution rights were not verified.",
+  "terms_url": "https://www.alphavantage.co/terms_of_service/"
+}

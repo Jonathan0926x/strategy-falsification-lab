@@ -1,0 +1,122 @@
+plan_version: 1
+frozen_at: "2026-11-26"
+research_question: >-
+  Does the predeclared SPY monthly trend rule retain historical performance after
+  realistic execution costs and falsification checks for data errors, selection,
+  and overfitting?
+candidate:
+  id: spy_monthly_sma_12_v1
+  instrument: SPY
+  window_months: 12
+  signal: >-
+    At each completed month end, compare the total-return-adjusted close with
+    the simple average of the latest 12 month-end adjusted closes, inclusive.
+    Long when close is strictly greater; otherwise cash.
+  signal_timing: after_month_end_close
+  execution_timing: next_eligible_session_open
+  target_exposure: 0.95
+  rebalance_only_when_signal_changes: true
+  sizing: whole_shares_from_signal_close_equity_and_raw_close
+  shorting: false
+  leverage: false
+  cash_yield: 0.0
+  dividend_policy: cash_credit_to_shares_held_at_prior_close_on_ex_date
+  split_policy: adjust_prior_close_share_quantity_on_effective_date
+  rejected_buy_policy: reject_entire_order_and_do_not_retry_until_signal_changes
+benchmark:
+  id: spy_buy_and_hold_95_v1
+  initial_exposure: 0.95
+  dividend_policy: same_cash_credit_policy_as_candidate
+  rebalance: none_after_initial_purchase
+  cash_yield: 0.0
+data:
+  provider: Alpha Vantage
+  dataset: TIME_SERIES_DAILY_ADJUSTED
+  source_url: https://www.alphavantage.co/documentation/
+  terms_url: https://www.alphavantage.co/terms_of_service/
+  entitlement: premium_for_daily_adjusted_and_full_history
+  start_date: "2000-01-01"
+  end_date: latest_completed_XNYS_session_at_run_time
+  required_fields: [date, open, high, low, close, adjusted_close, volume, dividend, split_coefficient]
+  local_path: data/private/spy_daily.csv
+  redistribution: prohibited_from_repository_unless_provider_terms_explicitly_allow
+  cash_rate_series: none_zero_yield
+  status_at_freeze: not_acquired_or_license_verified
+  terms_status: >-
+    Published terms grant personal, non-commercial use and identify commercial-use
+    cases that include purposes beyond private individual investment analysis,
+    research, testing, or monitoring; organizational use; and some commercial
+    sharing. Applicability to this public report and any redistribution rights
+    are not determined by this plan and must be verified before source use.
+  source_gate: >-
+    Do not run empirical analyses until account entitlement, exact coverage through
+    the latest completed XNYS session, raw/adjusted definitions, corporate-action
+    semantics, missing-session rules, and applicable use/redistribution terms are
+    recorded in the data manifest.
+chronology:
+  initial_research: ["2000-01-01", "2011-12-31"]
+  validation: ["2012-01-01", "2017-12-31"]
+  final_evaluation: ["2018-01-01", latest_completed_XNYS_session_at_run_time]
+  exposure_note: >-
+    All SPY historical periods are exposed because Project #1 examined a 200-day
+    SPY trend rule on historical SPY data. Exact dates and number of variants from
+    that work are not present here. The final period is not an untouched holdout.
+costs:
+  initial_capital: 100000.0
+  commission_usd_per_order: 1.0
+  half_spread_bps: 1.0
+  adverse_slippage_bps: 1.0
+  share_convention: whole_shares
+  affordability: reject_full_buy_if_not_affordable_at_open_after_costs
+  stress_multipliers: [1, 2, 3]
+  delayed_fill_sessions_after_next_open: 1
+metrics:
+  annualization_sessions: 252
+  risk_free_rate: 0.0
+  primary: [annualized_return, maximum_drawdown, excess_return_vs_matched_benchmark]
+  bootstrap:
+    method: circular_moving_block
+    block_length_sessions: 20
+    replications: 5000
+    seed: 20261126
+diagnostics:
+  nearby_windows_months: [10, 11, 12, 13, 14]
+  annual_returns: true
+  chronological_periods: true
+  exclude_best_month: true
+  exclude_best_year: true
+  contribution_concentration: true
+  pbo:
+    method: combinatorially_symmetric_cross_validation
+    contiguous_blocks: 10
+    trials: [10, 11, 12, 13, 14]
+    caveat: >-
+      PBO only describes this small declared candidate family and cannot account
+      for Project #1 or unrecorded prior research; it is not a certificate.
+predeclared_screen:
+  purpose: decide_only_whether_a_new_future_preregistered_test_is_worthwhile
+  requirements:
+    - validated_data_and_accounting
+    - primary_candidate_positive_net_excess_return_over_full_sample
+    - primary_candidate_positive_net_excess_return_in_2018_onward_period
+    - primary_candidate_positive_net_excess_return_at_2x_costs
+    - at_least_3_of_5_nearby_windows_positive_net_excess_return_at_base_costs
+  interpretation: >-
+    Passing this screen on exposed history does not establish an edge or an
+    out-of-sample result. Failure is a reason to stop or redesign only for a new,
+    separately registered future study; do not alter this candidate in response.
+trial_registry:
+  known_prior:
+    - id: project_1_spy_200_day_trend
+      status: previously_examined
+      details: >-
+        User reports historical SPY and a 200-day trend rule were tested; exact
+        dates, parameters, and any additional variants are unavailable here.
+  preregistered_candidates:
+    - {id: spy_monthly_sma_10_v1, months: 10, role: diagnostic}
+    - {id: spy_monthly_sma_11_v1, months: 11, role: diagnostic}
+    - {id: spy_monthly_sma_12_v1, months: 12, role: primary}
+    - {id: spy_monthly_sma_13_v1, months: 13, role: diagnostic}
+    - {id: spy_monthly_sma_14_v1, months: 14, role: diagnostic}
+  known_count_lower_bound: 6
+  true_historical_count: unknown

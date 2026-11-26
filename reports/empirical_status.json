@@ -1,0 +1,19 @@
+{
+  "actual_first_observation": null,
+  "actual_last_observation": null,
+  "checked_at_utc": "2026-11-26T06:39:31.791760+00:00",
+  "config_sha256": "8011753cbf98da6f8b6956523c71b351e5aa07a8dc5aaf986d2e7d162926c873",
+  "data_path": "data/private/spy_daily.csv",
+  "dataset": "TIME_SERIES_DAILY_ADJUSTED",
+  "empirical_analysis_completed": false,
+  "gap_to_latest_session": "not computable without an input dataset",
+  "latest_completed_session": "2026-11-25",
+  "manifest_path": "data/private/provider_manifest.json",
+  "provider": "Alpha Vantage",
+  "reason": "No price file or provider manifest is available, and source account entitlement is unverified.",
+  "requested_start": "2000-01-01",
+  "row_count": null,
+  "sha256": null,
+  "status": "unavailable_data_gate_closed",
+  "strategy_variants_run_on_market_data": 0
+}
