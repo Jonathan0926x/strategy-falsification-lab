@@ -107,6 +107,10 @@ class DataValidationTests(unittest.TestCase):
             def sessions_in_range(start, end):
                 return pd.date_range("2000-01-03", "2000-01-04", tz="UTC")
 
+            @staticmethod
+            def session_close(session):
+                return pd.Timestamp(session).replace(hour=22)
+
         bars = pd.DataFrame(
             {
                 "date": pd.to_datetime(["2000-01-03"]),

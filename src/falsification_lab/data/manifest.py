@@ -21,7 +21,9 @@ def file_sha256(path: str | Path) -> str:
     return digest.hexdigest()
 
 
-def latest_completed_session(as_of: datetime | None = None, calendar_name: str = "XNYS") -> str:
+def latest_completed_session(
+    as_of: datetime | None = None, calendar_name: str = "XNYS", calendar=None
+) -> str:
     """Find the most recent calendar session whose close is no later than `as_of`."""
     instant = as_of or datetime.now(UTC)
     if instant.tzinfo is None:
@@ -31,7 +33,8 @@ def latest_completed_session(as_of: datetime | None = None, calendar_name: str =
         import exchange_calendars as xcals
     except ImportError:
         return _fallback_latest_session(instant)
-    calendar = xcals.get_calendar(calendar_name)
+    if calendar is None:
+        calendar = xcals.get_calendar(calendar_name)
     sessions = calendar.sessions_in_range(
         pd.Timestamp(instant.date() - pd.Timedelta(days=14)), pd.Timestamp(instant.date())
     )

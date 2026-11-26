@@ -27,7 +27,9 @@ def validate_empirical_coverage(
             ) from exc
         calendar = xcals.get_calendar(calendar_name)
     requested_start = pd.Timestamp("2000-01-01")
-    expected_last = latest_completed_session(as_of=as_of, calendar_name=calendar_name)
+    expected_last = latest_completed_session(
+        as_of=as_of, calendar_name=calendar_name, calendar=calendar
+    )
     required_sessions = calendar.sessions_in_range(requested_start, pd.Timestamp(expected_last))
     required_sessions = required_sessions.tz_localize(None).normalize()
     observed = pd.DatetimeIndex(pd.to_datetime(bars["date"]).dt.normalize())
